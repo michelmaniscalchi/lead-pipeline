@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lead Pipeline Dashboard</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f1f5f9;color:#1e293b;padding:2rem 1rem}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.6rem;font-weight:700;margin-bottom:.25rem}
+.run-info{color:#64748b;font-size:.875rem;margin-bottom:2rem}
+.section-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin:1.5rem 0 .75rem}
+.card{background:#fff;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:4px solid #e2e8f0}
+.card.status-create{border-left-color:#16a34a}
+.card.status-watch{border-left-color:#f59e0b}
+.card.status-skip{border-left-color:#cbd5e1;opacity:.75}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.75rem}
+.card-header h2{font-size:1.05rem;font-weight:700}
+.meta{font-size:.8rem;color:#64748b;margin-top:.2rem}
+.score-col{text-align:right;flex-shrink:0}
+.badge{display:inline-block;padding:.2rem .65rem;border-radius:99px;font-size:.75rem;font-weight:700}
+.badge.green{background:#dcfce7;color:#15803d}
+.badge.yellow{background:#fef9c3;color:#a16207}
+.badge.gray{background:#f1f5f9;color:#64748b}
+.bar-track{width:120px;height:6px;background:#e2e8f0;border-radius:99px;margin-top:.4rem;margin-left:auto}
+.bar-fill{height:100%;border-radius:99px;transition:width .4s}
+.stats-row{display:flex;gap:1rem;flex-wrap:wrap;margin:.75rem 0}
+.stat{background:#f8fafc;border-radius:8px;padding:.4rem .75rem;font-size:.8rem}
+.stat span{display:block;color:#64748b;margin-bottom:.1rem}
+.stat strong{font-size:.95rem}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-size:.85rem;color:#475569;padding:.3rem 0}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.5rem}
+th{text-align:left;color:#94a3b8;font-weight:600;padding:.3rem .5rem;border-bottom:1px solid #e2e8f0}
+td{padding:.35rem .5rem;border-bottom:1px solid #f1f5f9}
+.reasons{padding:.5rem 0 .25rem 1.25rem;font-size:.82rem;color:#475569;line-height:1.8}
+.crm-note{background:#fef9c3;border:1px solid #fde68a;border-radius:6px;padding:.4rem .75rem;font-size:.82rem;margin:.5rem 0}
+.btn-create{margin-top:.75rem;background:#1d4ed8;color:#fff;border:none;padding:.45rem 1rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600}
+.btn-create:hover{background:#1e40af}
+.btn-create.done{background:#16a34a;cursor:default}
+.summary-bar{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.sum-box{background:#fff;border-radius:10px;padding:1rem 1.25rem;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center;min-width:120px}
+.sum-box .num{font-size:1.8rem;font-weight:800}
+.sum-box .lbl{font-size:.75rem;color:#64748b;margin-top:.2rem}
+.green-num{color:#16a34a}.yellow-num{color:#d97706}.gray-num{color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Lead Pipeline Dashboard</h1>
+  <p class="run-info">Kördes 2026-09-03 16:04 · 7 bolag analyserade</p>
+
+  <div class="summary-bar">
+    <div class="sum-box"><div class="num green-num">4</div><div class="lbl">Skapa lead</div></div>
+    <div class="sum-box"><div class="num yellow-num">1</div><div class="lbl">Bevaka</div></div>
+    <div class="sum-box"><div class="num gray-num">2</div><div class="lbl">Skippa</div></div>
+  </div>
+
+  <p class="section-title">Skapa lead i Dynamics 365</p>
+  
+    <div class="card status-create">
+      <div class="card-header">
+        <div>
+          <h2>Volvo Lastvagnar AB</h2>
+          <p class="meta">Tillverkning · 850 anst. · Org.nr 556013-9700</p>
+        </div>
+        <div class="score-col">
+          <span class="badge green">Skapa lead · 110p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+        </div>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>3</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-09-03</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>13.2 min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>/priser, /kontakt</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-09-03</td><td>/ · /produkter · /priser · /kontakt</td><td>7m 0s</td><td>Google</td></tr>
+<tr><td>2026-08-31</td><td>/produkter · /case-studies</td><td>4m 40s</td><td>Direct</td></tr>
+<tr><td>2026-08-26</td><td>/om-oss</td><td>1m 30s</td><td>LinkedIn</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Besökt köp-/demo-/prissida: /priser, /kontakt (+30p)</li><li>Besökt produktsidor: /produkter, /case-studies (+10p)</li><li>3+ besök senaste 14 dagarna (+25p)</li><li>Besökte idag — hett just nu (+20p)</li><li>Totalt 13 min på sajten (+10p)</li><li>Bransch 'Tillverkning' matchar ICP (+10p)</li><li>Stabilt bolag (850 anst.) (+5p)</li></ul>
+      </details>
+      <button class="btn-create" onclick="createLead(this)">➕ Skapa lead i Dynamics</button>
+    </div>
+
+    <div class="card status-create">
+      <div class="card-header">
+        <div>
+          <h2>Bergman & Beving AB</h2>
+          <p class="meta">Industri · 175 anst. · Org.nr 556034-8590</p>
+        </div>
+        <div class="score-col">
+          <span class="badge green">Skapa lead · 82p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;background:#16a34a"></div></div>
+        </div>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>1</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-09-03</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>6.5 min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>/kontakt, /priser, /demo</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-09-03</td><td>/priser · /demo · /kontakt</td><td>6m 30s</td><td>LinkedIn</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Besökt köp-/demo-/prissida: /kontakt, /priser, /demo (+40p)</li><li>Snitt 3.0 sidor/besök (+7p)</li><li>Besökte idag — hett just nu (+20p)</li><li>Bransch 'Industri' matchar ICP (+10p)</li><li>Stabilt bolag (175 anst.) (+5p)</li></ul>
+      </details>
+      <button class="btn-create" onclick="createLead(this)">➕ Skapa lead i Dynamics</button>
+    </div>
+
+    <div class="card status-create">
+      <div class="card-header">
+        <div>
+          <h2>Northvolt AB</h2>
+          <p class="meta">Energi · 340 anst. · Org.nr 559024-8048</p>
+        </div>
+        <div class="score-col">
+          <span class="badge green">Skapa lead · 77p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:77%;background:#16a34a"></div></div>
+        </div>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>2</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-09-03</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>12.3 min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>/priser</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-09-03</td><td>/ · /integrationer · /priser</td><td>9m 0s</td><td>Direct</td></tr>
+<tr><td>2026-08-29</td><td>/integrationer</td><td>3m 20s</td><td>Direct</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Besökt köp-/demo-/prissida: /priser (+15p)</li><li>Besökt produktsidor: /integrationer (+5p)</li><li>2 besök senaste 14 dagarna (+12p)</li><li>Besökte idag — hett just nu (+20p)</li><li>Totalt 12 min på sajten (+10p)</li><li>Bransch 'Energi' matchar ICP (+10p)</li><li>Stabilt bolag (340 anst.) (+5p)</li></ul>
+      </details>
+      <button class="btn-create" onclick="createLead(this)">➕ Skapa lead i Dynamics</button>
+    </div>
+
+    <div class="card status-create">
+      <div class="card-header">
+        <div>
+          <h2>Skanska Sverige AB</h2>
+          <p class="meta">Bygg & Fastighet · 1200 anst. · Org.nr 556033-9086</p>
+        </div>
+        <div class="score-col">
+          <span class="badge green">Skapa lead · 55p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;background:#16a34a"></div></div>
+        </div>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>1</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-09-02</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>5.2 min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>/priser, /demo</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-09-02</td><td>/priser · /demo</td><td>5m 10s</td><td>Google</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Besökt köp-/demo-/prissida: /priser, /demo (+30p)</li><li>Besökte för 1 dag(ar) sedan (+10p)</li><li>Bransch 'Bygg & Fastighet' matchar ICP (+10p)</li><li>Stabilt bolag (1200 anst.) (+5p)</li></ul>
+      </details>
+      <button class="btn-create" onclick="createLead(this)">➕ Skapa lead i Dynamics</button>
+    </div>
+
+  <p class="section-title">Bevaka — återkom om aktiviteten ökar</p>
+  
+    <div class="card status-watch">
+      <div class="card-header">
+        <div>
+          <h2>Lilla Bygg HB</h2>
+          <p class="meta">Bygg & Fastighet · 4 anst. · Org.nr 969700-1234</p>
+        </div>
+        <div class="score-col">
+          <span class="badge yellow">Bevaka · 25p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:25%;background:#f59e0b"></div></div>
+        </div>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>1</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-09-02</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>0.8 min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>/priser</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-09-02</td><td>/priser</td><td>0m 45s</td><td>Google</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Besökt köp-/demo-/prissida: /priser (+15p)</li><li>Besökte för 1 dag(ar) sedan (+10p)</li><li>Bransch 'Bygg & Fastighet' matchar ICP (+10p)</li><li>Litet bolag (4 anst.) — lägre prioritet (-10p)</li></ul>
+      </details>
+      
+    </div>
+
+  <p class="section-title">Skippa</p>
+  
+    <div class="card status-skip">
+      <div class="card-header">
+        <div>
+          <h2>Klarna Bank AB</h2>
+          <p class="meta">Fintech · 4500 anst. · Org.nr 556737-0431</p>
+        </div>
+        <div class="score-col">
+          <span class="badge gray">Skippa · -1p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;background:#94a3b8"></div></div>
+        </div>
+      </div>
+      <p class="crm-note">⚠️ Finns i CRM som <strong>kund</strong> hos Anna Svensson</p>
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>1</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-08-22</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>? min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>—</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-08-22</td><td>/blogg/artikel-1</td><td>1m 5s</td><td>Twitter</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Redan i CRM som 'kund' (Anna Svensson)</li></ul>
+      </details>
+      
+    </div>
+
+    <div class="card status-skip">
+      <div class="card-header">
+        <div>
+          <h2>Capio AB</h2>
+          <p class="meta">Vård & Omsorg · 12000 anst. · Org.nr 556552-1799</p>
+        </div>
+        <div class="score-col">
+          <span class="badge gray">Skippa · -1p</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;background:#94a3b8"></div></div>
+        </div>
+      </div>
+      <p class="crm-note">⚠️ Finns i CRM som <strong>pågående affär</strong> hos Björn Lindqvist</p>
+      <div class="stats-row">
+        <div class="stat"><span>Besök totalt</span><strong>2</strong></div>
+        <div class="stat"><span>Senast</span><strong>2026-09-01</strong></div>
+        <div class="stat"><span>Tid på sajten</span><strong>? min</strong></div>
+        <div class="stat"><span>Högt-intentionssidor</span><strong>—</strong></div>
+      </div>
+      <details>
+        <summary>Besökshistorik</summary>
+        <table><thead><tr><th>Datum</th><th>Sidor</th><th>Tid</th><th>Källa</th></tr></thead>
+        <tbody><tr><td>2026-09-01</td><td>/ · /produkter · /case-studies · /priser · /kontakt</td><td>11m 20s</td><td>Google</td></tr>
+<tr><td>2026-08-25</td><td>/produkter</td><td>2m 30s</td><td>Google</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Scoring-motivering</summary>
+        <ul class="reasons"><li>Redan i CRM som 'pågående affär' (Björn Lindqvist)</li></ul>
+      </details>
+      
+    </div>
+</div>
+<script>
+function createLead(btn) {
+  btn.textContent = '✅ Lead skapat (simulerat)';
+  btn.classList.add('done');
+  btn.disabled = true;
+  // TODO: anropa Dynamics 365 API här
+}
+</script>
+</body>
+</html>
